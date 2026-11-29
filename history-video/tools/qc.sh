@@ -6,6 +6,14 @@ echo "── 規格 ──"
 ffprobe -v error -show_entries format=duration,size,bit_rate -of default=nw=1 "$F"
 ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,width,height,r_frame_rate,pix_fmt,color_space,color_transfer,color_primaries,nb_frames -of default=nw=1 "$F"
 ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,bit_rate -of default=nw=1 "$F"
+echo "── 幀數與時間戳（接縫處有沒有少幀、重複或間隔不均）──"
+ffprobe -v error -select_streams v:0 -show_entries packet=pts_time -of csv=p=0 "$F" | python3 -c '
+import sys
+p = sorted(float(l.strip().strip(",")) for l in sys.stdin if l.strip())
+d = [round((b - a) * 30000) for a, b in zip(p, p[1:])]
+bad = [(round(p[i], 3), x / 1000) for i, x in enumerate(d) if x != 1000]
+print(f"  共 {len(p)} 幀，第一幀 {p[0]:.3f}s、最後一幀 {p[-1]:.3f}s；間隔不是 1/30 秒的有 {len(bad)} 處", bad[:8] if bad else "")
+'
 echo "── 黑畫面（超過 0.7 秒）──"
 ffmpeg -hide_banner -nostats -i "$F" -vf "blackdetect=d=0.7:pix_th=0.06" -an -f null - 2>&1 | grep blackdetect | sed 's/.*black_start/black_start/' || true
 echo "── 長時間靜止（超過 3 秒）──"
