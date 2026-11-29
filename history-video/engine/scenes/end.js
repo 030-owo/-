@@ -14,8 +14,11 @@
   const WEST = [[111.6, 29.7], [110.0, 30.7], [107.6, 30.3], [104.5, 30.65]];
 
   function map(ctx, t, sc, k) {
-    const cam = { lon: 112.6, lat: 30.9, zoom: lerp(0.9, 0.95, inv(sc.start, k.tD, t)), dy: -40 };
-    const kS = ease.io2(inv(wordTime('z2', '四郡') - 1.2, wordTime('z2', '四郡') + 0.6, t));       // 荊南四郡歸劉備
+    // z2「拿下荊州南部四郡」：鏡頭推近到荊南，四郡逐一亮起，再拉回全圖看西進益州
+    const tIn = wordTime('z2', '劉備') - 0.3, tOut = wordTime('z2', '日後') - 1.05;
+    const kz = ease.io2(inv(tIn, tIn + 1.3, t)) * (1 - ease.io2(inv(tOut, tOut + 1.5, t)));
+    const cam = { lon: lerp(112.6, 112.35, kz), lat: lerp(30.9, 27.7, kz), zoom: lerp(lerp(0.9, 0.95, inv(sc.start, k.tD, t)), 1.5, kz), dy: -40 };
+    const kS = ease.io2(inv(wordTime('z2', '四郡') - 2.0, wordTime('z2', '四郡') - 0.5, t));       // 荊南四郡歸劉備
     const kY = ease.io2(inv(wordTime('z2', '益州') - 0.8, LE('z2') + 0.3, t));                     // 西進益州
     const k3 = ease.io2(inv(k.tC, k.tC + 1.6, t));                                                  // 三國鼎立
     drawMapBase(ctx, cam, t, { provAlpha: 1 - k3, terr: [
@@ -34,17 +37,19 @@
       if (hit > 0) { ctx.save(); ctx.globalAlpha = a1; drawCity(ctx, cam, '赤壁', { kind: 'battle', size: 90, t: hit, time: t, label: false }); drawFire(ctx, x, y, t, { w: 60, h: 150, rate: 40, life: 0.9, t0: wordTime('z1', '被擋') + 0.1, size: 34 }); ctx.restore(); drawTextStagger(ctx, { text: '赤壁', fam: 'brush', size: 120, weight: 400, fill: '#8a1c14', stroke: 'rgba(244,236,214,0.95)', strokeW: 12, spacing: 0.14 }, x + 190, y + 10, hit, 0.1, 0.35, a1); }
     }
     const lab = (lon, lat, text, col, size, a, fam = 'brush') => { const [x, y] = mapScreen(cam, lon, lat); drawText(ctx, { text, fam, size, weight: fam === 'song' ? 900 : 400, fill: col, stroke: 'rgba(240,231,208,0.88)', strokeW: 10, spacing: 0.12 }, x, y, a); };
-    lab(114.6, 34.3, '曹操', '#1c3050', 120, 1 - k3); lab(118.5, 29.3, '孫權', '#7c1d16', 96, 1 - k3);
+    const far = 1 - clamp(kz * 1.6);   // 推近荊南時，全圖的勢力名先淡出，免得滑到畫面邊緣被切掉
+    lab(114.6, 34.3, '曹操', '#1c3050', 120, (1 - k3) * far); lab(118.5, 29.3, '孫權', '#7c1d16', 96, (1 - k3) * far);
     lab(111.9, 27.6, '劉備', '#1f4a30', 90, kS * (1 - k3));
     // 四郡與西進
-    const tS = wordTime('z2', '四郡') - 0.4;
-    for (const [n, dx, dy] of [['武陵', -20, -12], ['長沙', 22, 0], ['零陵', -20, 6], ['桂陽', 22, 6]]) drawCity(ctx, cam, n, { color: C.shu, a: inv(tS, tS + 0.5, t) * (1 - k3), dx, dy, size: 32 });
+    const tS = wordTime('z2', '四郡') - 1.3;
+    [['武陵', -20, -12], ['長沙', 22, 0], ['零陵', -20, 6], ['桂陽', 22, 6]].forEach(([n, dx, dy], i) => drawCity(ctx, cam, n, { color: C.shu, a: inv(tS + i * 0.3, tS + i * 0.3 + 0.4, t) * (1 - k3) * clamp((kz - 0.6) * 4), dx, dy, size: lerp(32, 46, kz) }));
+    drawTag(ctx, 1440, 560, '荊南四郡　歸於劉備', { t: t - (tS + 1.3), a: fade(t, 0, tOut + 0.5, 0, 0.4), size: 46, fam: 'kai', bg: '#1f3a2a' });
     drawRoute(ctx, cam, 'endWest', WEST, ease.io2(inv(wordTime('z2', '益州') - 1.0, LE('z2') + 0.2, t)), { color: C.shu, w: 44, a: 1 - k3 });
     drawCity(ctx, cam, '成都', { kind: 'capital', color: C.shu, a: kY, dx: -24, size: 36 });
     // 三國
-    lab(113.8, 33.75, '魏', '#1c3050', 270, k3, 'song'); lab(105.4, 30.4, '蜀', '#1f4a30', 220, k3, 'song'); lab(116.6, 28.9, '吳', '#7c1d16', 250, k3, 'song');
+    lab(113.8, 33.75, '魏', '#1c3050', 270, k3, 'song'); lab(105.4, 30.4, '蜀', '#1f4a30', 220, k3, 'song'); lab(116.6, 29.25, '吳', '#7c1d16', 250, k3, 'song');
     const tag3 = (lon, lat, text, tw, bg) => { const [x, y] = mapScreen(cam, lon, lat); drawTag(ctx, x, y, text, { t: t - tw, size: 40, fam: 'kai', bg }); };
-    tag3(113.8, 32.0, '220 年　曹丕稱帝', wordTime('z4', '魏') - 0.3, '#1d2c44'); tag3(105.4, 28.7, '221 年　劉備稱帝', wordTime('z4', '蜀') - 0.2, '#1f3a2a'); tag3(116.6, 27.2, '229 年　孫權稱帝', wordTime('z4', '吳') - 0.1, '#4a1410');
+    tag3(113.8, 32.0, '220 年　曹丕稱帝', wordTime('z4', '魏') - 0.3, '#1d2c44'); tag3(105.4, 28.7, '221 年　劉備稱帝', wordTime('z4', '蜀') - 0.2, '#1f3a2a'); tag3(116.6, 27.55, '229 年　孫權稱帝', wordTime('z4', '吳') - 0.1, '#4a1410');
     drawTextStagger(ctx, { text: '三分天下', fam: 'brush', size: 150, weight: 400, fill: '#1a1512', stroke: 'rgba(244,236,214,0.95)', strokeW: 14, spacing: 0.24 }, 1540, 170, t - (wordTime('z3', '天下三分') - 0.1), 0.1, 0.4, fade(t, 0, k.tD, 0, 0.4));
     drawSubBand(ctx, 0.42);
   }
@@ -59,8 +64,8 @@
   }
 
   function fireSea(ctx, t, t0, camX, zoom = 1) {
-    withCam(ctx, { x: 960, y: 600, zoom }, () => {
-      const hor = 640;
+    withCam(ctx, { x: 960, y: 540, zoom }, () => {
+      const hor = 580;
       drawNightRiver(ctx, t, { horizon: hor, camX, red: 1, fog: 0.5 });
       const far = FA5.filter((s) => s.row < 2), near = FA5.filter((s) => s.row >= 2), g = ctxOf(BUF[0]); g.clearRect(0, 0, W, H);
       drawFleet(g, far, { hor, camX, t, wind: -0.6, body: '#0a0705', rim: '#c8641f', warm: 1 });

@@ -129,20 +129,20 @@ function drawField(ctx, t, o = {}) {
     ctx.save(); ctx.globalAlpha = lab;
     const big = (text, x, y, col, size = 110) => drawText(ctx, { text, fam: 'brush', size, weight: 400, fill: col, stroke: 'rgba(244,236,214,0.92)', strokeW: 10, spacing: 0.14 }, x, y, 1);
     big('烏林', 250, 250, '#1c3050'); big('赤壁', 1590, 900, '#7c1d16');
-    drawText(ctx, { text: '長　江', fam: 'kai', size: 70, weight: 700, fill: 'rgba(236,246,248,0.75)', spacing: 0.5 }, 200, FIELD.yc(200) + 4, 1);
+    if (o.river !== 0) drawText(ctx, { text: '長　江', fam: 'kai', size: 70, weight: 700, fill: 'rgba(236,246,248,0.75)', spacing: 0.5 }, 200, FIELD.yc(200) + 4, 1);
     drawTag(ctx, 960, 104, '北岸　曹軍水陸大營', { size: 38, fam: 'kai', bg: '#1d2c44' });
-    drawTag(ctx, 1010, 888, '南岸　孫劉聯軍', { size: 38, fam: 'kai', bg: '#4a1410' });
+    if (o.south !== 0) drawTag(ctx, 1010, 888, '南岸　孫劉聯軍', { size: 38, fam: 'kai', bg: '#4a1410' });
     ctx.restore();
   }
   // 指北與風向
-  const cx = 1760, cy = 170;
-  ctx.save(); ctx.globalAlpha = lab;
+  const cx = 1760, cy = 170, hud = o.hud === 0 ? 0 : 1;   // hud: 0 → 不畫指北針與風向（推近的鏡頭由場景自己畫在螢幕上）
+  ctx.save(); ctx.globalAlpha = lab * hud;
   ctx.fillStyle = 'rgba(240,231,208,0.85)'; ctx.strokeStyle = '#1a1512'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(cx, cy, 54, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#1a1512'; ctx.beginPath(); ctx.moveTo(cx, cy - 44); ctx.lineTo(cx - 12, cy + 6); ctx.lineTo(cx + 12, cy + 6); ctx.closePath(); ctx.fill();
   drawText(ctx, { text: '北', fam: 'kai', size: 30, weight: 700, fill: '#1a1512' }, cx, cy + 28, 1);
   ctx.restore();
-  if ((o.wind || 0) > 0) {
-    ctx.save(); ctx.globalAlpha = clamp(o.wind * 1.5); ctx.translate(cx - 150, cy + 150); ctx.rotate(-Math.PI * 0.75);
+  if ((o.wind || 0) > 0 && hud) {   // 東南風：由右下（東南）吹向左上（西北）
+    ctx.save(); ctx.globalAlpha = clamp(o.wind * 1.5); ctx.translate(cx - 150, cy + 150); ctx.rotate(-Math.PI * 0.25);
     ctx.fillStyle = rgba(C.seal, 0.92); ctx.beginPath(); ctx.moveTo(0, -80); ctx.lineTo(34, -26); ctx.lineTo(13, -26); ctx.lineTo(13, 70); ctx.lineTo(-13, 70); ctx.lineTo(-13, -26); ctx.lineTo(-34, -26); ctx.closePath(); ctx.fill();
     ctx.restore();
     drawText(ctx, { text: '東南風', fam: 'brush', size: 70, weight: 400, fill: '#7c1d16', stroke: 'rgba(244,236,214,0.95)', strokeW: 9, spacing: 0.1 }, cx - 110, cy + 290, clamp(o.wind * 1.5));

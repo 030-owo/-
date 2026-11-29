@@ -47,7 +47,7 @@
     ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
     drawScroll(ctx, cx, cy, 840, 740, tl / 0.9);
     const times = [...Array(14)].map((_, i) => k.tB + 0.9 + i * 0.11).concat(charTimes('c3', '今治水軍八十萬眾方與將軍會獵於吳'));
-    if (tl > 0.6) drawQuote(ctx, { cols: ['近者奉辭伐罪', '旌麾南指劉琮束手', '今治水軍八十萬眾', '方與將軍會獵於吳'], t, t0: k.tB + 0.6, t1: k.tC + 0.4, times, cx: cx + 40, cy, size: 74,
+    if (tl > 0.6) drawQuote(ctx, { cols: ['近者奉辭伐罪', '旄麾南指劉琮束手', '今治水軍八十萬眾', '方與將軍會獵於吳'], t, t0: k.tB + 0.6, t1: k.tC + 0.4, times, cx: cx + 40, cy, size: 74,
       fill: '#1c1612', hiFill: '#b3261e', hi: ['八十萬眾', '會獵於吳'], shadow: 0, glow: false, rule: false, source: '《江表傳》', srcFill: '#5a4a34', tSource: LE('c3') + 0.1 });
     ctx.restore();
     if (shift > 0) { // 白話：八十萬水軍壓境
@@ -68,7 +68,7 @@
   function shotC(ctx, t, k) {
     const tl = t - k.tC, tA = wordTime('c5', '恐慌') - 0.1, tX = wordTime('c5', '投降') - 0.15, tLu = LS('c6') - 0.1;
     const xiang = textSprite({ text: '降', fam: 'brush', size: 120, weight: 400, fill: '#e0452c', glow: 'rgba(255,60,30,0.55)', glowR: 30, shadow: 0.8 });
-    withCam(ctx, { x: W / 2, y: 560, zoom: 1 + tl * 0.004 }, () => {
+    withCam(ctx, { x: W / 2, y: 560, zoom: 1.04 + tl * 0.004 }, () => {
       drawHall(ctx, t);
       const list = drawCourtiers(ctx, t, { bow: clamp((t - tA) / 1.5) });
       list.slice().reverse().forEach((p, n) => {                     // 每位大臣頭上冒出一個「降」
@@ -105,7 +105,7 @@
       ctx.fillStyle = rgba(C.gold, 0.9); ctx.fillRect(250, 232, 560 * ease.out3(clamp((t - tb) / 0.6)), 3);
       drawBullets(ctx, { x: 290, y: 350, t, size: 66, gap: 190, markColor: C.shu, items: [
         { text: '遠來疲弊　已是強弩之末', t0: wordTime('c8', '曹軍') - 0.2, sub: '輕騎一日一夜行三百餘里' },
-        { text: '北方之人　不習水戰', t0: wordTime('c8', '北方人') - 0.2, sub: '捨鞍馬而仗舟楫' },
+        { text: '北方之人　不習水戰', t0: wordTime('c8', '北方人') - 0.2 },
         { text: '荊州之民　非心服也', t0: wordTime('c8', '荊州') - 0.2, sub: '附操者，偪兵勢耳' }] });
       drawText(ctx, { text: '《三國志・諸葛亮傳》', fam: 'song', size: 34, weight: 700, fill: '#d9c9a4', shadow: 0.8, spacing: 0.1 }, 290, 900, clamp((t - LE('c8') + 1.2) / 0.5), 1, 'l');
       ctx.restore();
@@ -147,16 +147,16 @@
     bar(690, '新收的荊州兵', 7.5 / 80, '#cfae5c', '七、八萬', '人心狐疑', tJ, false);
     // 另外兩個不利條件與結論
     const t11a = wordTime('c11', '隆冬') - 0.2, t11b = wordTime('c11', '水土不服') - 0.2, tGo = wordTime('c11', '能打') - 0.2;
-    drawTag(ctx, X0, 850, '盛寒　馬無藁草', { t: t - t11a, size: 44, fam: 'kai', anchor: 'l', bg: '#2a1a0c' });
-    drawTag(ctx, X0 + 420, 850, '不習水土　必生疾病', { t: t - t11b, size: 44, fam: 'kai', anchor: 'l', bg: '#2a1a0c' });
-    if (t >= tGo) { drawFlash(ctx, 0.5 * punch(t - tGo, 10), '#ffd9a0'); drawTextStagger(ctx, { text: '可戰', fam: 'brush', size: 230, weight: 400, fill: 'fire', fat: 8, stroke: '#240602', strokeW: 22, glow: 'rgba(255,90,20,0.5)', glowR: 50, shadow: 0.9, rough: 1, pop: 2.4, spacing: 0.1 }, 1000, 600, t - tGo, 0.1, 0.3); }
-    drawText(ctx, { text: '《三國志・周瑜傳》注引《江表傳》', fam: 'song', size: 30, weight: 700, fill: '#b9a882', shadow: 0.8 }, X0, 950, clamp((t - tJ - 1.5) / 0.5), 1, 'l');
+    drawTag(ctx, X0, 832, '盛寒　馬無藁草', { t: t - t11a, size: 44, fam: 'kai', anchor: 'l', bg: '#2a1a0c' });
+    drawTag(ctx, X0 + 420, 832, '不習水土　必生疾病', { t: t - t11b, size: 44, fam: 'kai', anchor: 'l', bg: '#2a1a0c' });
+    if (t >= tGo) { drawFlash(ctx, 0.5 * punch(t - tGo, 10), '#ffd9a0'); drawTextStagger(ctx, { text: '可戰', fam: 'brush', size: 212, weight: 400, fill: 'fire', fat: 8, stroke: '#240602', strokeW: 22, glow: 'rgba(255,90,20,0.5)', glowR: 50, shadow: 0.9, rough: 1, pop: 2.4, spacing: 0.1 }, 1116, 600, t - tGo, 0.1, 0.3); }
+    drawText(ctx, { text: '《三國志・周瑜傳》及注引《江表傳》', fam: 'song', size: 30, weight: 700, fill: '#b9a882', shadow: 0.8 }, X0, 906, clamp((t - tJ - 1.5) / 0.5), 1, 'l');
   }
 
   function shotF(ctx, t, k) {
     const ts = k.tSlash, d = t - ts, sh = shake(t, 28 * punch(d, 6), 12), cut = Math.max(0, d);
     ctx.save(); ctx.translate(sh[0], sh[1]);
-    withCam(ctx, { x: W / 2, y: 560, zoom: 1.03 + 0.03 * punch(d, 4) }, () => {
+    withCam(ctx, { x: W / 2, y: 560, zoom: 1.04 + 0.03 * punch(d, 4) }, () => {
       drawHall(ctx, t, { light: 1 + 0.7 * punch(d, 3), throne: false });
       ctx.save(); ctx.globalAlpha = 0.75; drawCourtiers(ctx, t, { bow: 1 }); ctx.restore();
       // 案桌：被砍成兩半
@@ -201,11 +201,12 @@
     if (tipS) drawArmy(ctx, tipS[0] + 60, tipS[1] - 44, '孫', C.wu, { t: t - LS('c13') });
     { const q = mapScreen(cam, 114.87, 30.42); drawArmy(ctx, q[0] + 6, q[1] + 60, '劉', C.shu, {}); }
     const t3 = wordTime('c13', '三萬') - 0.2;
+    { const a3 = clamp((t - t3) / 0.3); if (a3 > 0) { ctx.save(); ctx.globalAlpha = a3; ctx.fillStyle = 'rgba(16,12,10,0.86)'; ctx.beginPath(); ctx.roundRect(104, 74, 612, 294, 10); ctx.fill(); ctx.strokeStyle = rgba(C.gold, 0.9); ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); } }   // 深色底板：淺色地圖上才看得清楚
     drawStat(ctx, { x: 150, y: 250, text: '三萬', label: '周瑜、程普　左右都督', unit: '精兵', t: t - t3, size: 170, fill: 'gold', anchor: 'l', labelSize: 46, stroke: 'rgba(20,10,6,0.6)', strokeW: 8 });
     // 兵力對比
     const tv = LE('c13') - 0.2, kv = ease.out3(clamp((t - tv) / 0.6));
     if (kv > 0) {
-      ctx.save(); ctx.globalAlpha = kv; const y = 96, cx = W / 2 + 240;
+      ctx.save(); ctx.globalAlpha = kv; const y = 96, cx = W / 2 + 300;
       ctx.fillStyle = 'rgba(16,12,10,0.88)'; ctx.beginPath(); ctx.roundRect(cx - 520, y - 52, 1040, 104, 10); ctx.fill(); ctx.strokeStyle = rgba(C.gold, 0.9); ctx.lineWidth = 2; ctx.stroke();
       drawText(ctx, { text: '曹軍　二十餘萬', fam: 'song', size: 50, weight: 900, fill: '#a8c6ee' }, cx - 260, y, 1); drawText(ctx, { text: '對', fam: 'kai', size: 40, weight: 700, fill: '#d9c9a4' }, cx, y, 1);
       drawText(ctx, { text: '孫劉聯軍　約五萬', fam: 'song', size: 50, weight: 900, fill: '#f6b9a6' }, cx + 270, y, 1);

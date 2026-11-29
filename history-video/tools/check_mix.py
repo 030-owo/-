@@ -37,8 +37,9 @@ bad = 0; tot_h = tot_s = 0; rows = []
 for lid, ln in tl["lines"].items():
     a, b = max(0, ln["start"] - 0.12), ln["end"] + 0.18
     seg = mono[int(a * sr): int(b * sr)]
-    sf.write("/tmp/_seg.wav", seg, sr)
-    hyp = asr.transcribe("/tmp/_seg.wav")[0]
+    tmp = os.path.join(base, "_seg.wav")
+    sf.write(tmp, seg, sr)
+    hyp = asr.transcribe(tmp)[0]
     hard, soft, notes = ttsmod.judge(ttsmod.tts_text(lines[lid]), hyp)
     v, m = rms_db(vo, ln["start"], ln["end"]), rms_db(mus, ln["start"], ln["end"])
     rows.append((lid, hard, soft, v - m))

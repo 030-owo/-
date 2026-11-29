@@ -32,13 +32,28 @@ python tools/vo.py chibi                  # 裁靜音、統一音量、取得每
 python tools/timeline.py chibi            # 排時間軸（旁白＋配樂節拍）→ build/chibi/timeline.json
 python tools/mix.py chibi                 # 混音（旁白、配樂自動避讓、合成音效）→ build/chibi/mix.wav
 python tools/check_mix.py chibi           # 客觀檢查：卡點對位、旁白在配樂下是否仍清楚
+python tools/qc_frames.py chibi build/chibi/qc   # 渲染前的畫面檢查：字幕聯絡表（目視）＋黑邊自動偵測
 tools/render_scenes.sh chibi 4            # 逐幀渲染各場景（4 個程序平行）
-tools/assemble.sh chibi 赤壁之戰           # 串接＋配音軌 → output/赤壁之戰.mp4
+tools/assemble.sh chibi 赤壁之戰           # 串接＋配音軌 → output/赤壁之戰.mp4（會逐段核對幀數）
+tools/qc.sh output/赤壁之戰.mp4            # 成品檢查：規格、黑畫面、長時間靜止、靜音、響度、總覽圖
 node tools/thumb.cjs chibi output/赤壁之戰_縮圖.jpg
 python tools/export.py chibi              # 字幕 SRT、YouTube 上傳資料
 ```
 
 修改畫面時，可以只看幾張靜態幀：`node tools/render.cjs still chibi build/chibi/stills $(python tools/t.py chibi e5+0.5 ignite+3)`。
+
+改動只影響某一章的後半時，不必整章重渲染：`python tools/retail.py chibi ch4 398.8` 會保留該章 398.8 秒之前的畫面（不重新編碼），
+只重渲染之後的部分；`assemble.sh` 會自動採用。整章重渲染後記得刪掉 `build/chibi/seg/` 裡該章舊的 `_head`、`_tail` 檔。
+
+## 畫面檢查時要看什麼
+
+`qc_frames.py` 的聯絡表是每條字幕各一張。逐張確認：
+
+- 字卡、說明籤、地圖上的地名有沒有被字幕擋住，或彼此重疊；
+- 推近鏡頭時，固定在地圖上的標示有沒有被畫面邊緣切掉一半；
+- 淺色字有沒有壓在淺色背景（地圖、火光、月亮）上而看不清楚；
+- 字卡是不是出現得太晚，鏡頭一切就沒了（把出現時間掛在更早的詞上）；
+- 引文一律對原典逐字核對，出處寫清楚是正文還是注。
 
 ## 幾個設計重點
 

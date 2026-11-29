@@ -87,7 +87,7 @@
     const q0 = wordTime('f6', '要是') - 0.4;
     drawDim(ctx, 0.36 * fade(t, q0 - 0.2, sc.end, 0.6, 0.1));
     drawQuote(ctx, { cols: ['郭奉孝在', '不使孤至此'], source: '《三國志・郭嘉傳》', t, t0: q0, t1: sc.end + 1, size: 116, cx: 760, cy: H * 0.4, hi: ['不使孤至此'], step: 0.3 });
-    drawTag(ctx, 760, 860, '郭嘉，字奉孝　曹操最倚重的謀士　前一年病逝，年三十八', { t: t - q0 - 2.6, size: 36, fam: 'kai', bg: '#141a26' });
+    drawTag(ctx, 760, 860, '郭嘉，字奉孝　深受曹操倚重的謀士　前一年病逝，年三十八', { t: t - q0 - 2.6, size: 36, fam: 'kai', bg: '#141a26' });
   }
 
   SCENES.ch6 = {

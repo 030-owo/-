@@ -73,7 +73,7 @@
       // 事件小籤
       const tag = (lon, lat, text, t0, t1, o = {}) => { const [x, y] = mapScreen(cam, lon, lat); drawTag(ctx, x + (o.dx || 0), y + (o.dy || 0), text, { t: t - t0, a: fade(t, t0, t1, 0.01, 0.4), ...o }); };
       tag(114.02, 34.72, '官渡之戰　200 年', LS('a2') + 0.1, k.tHebei + 0.8, { dy: -64 });
-      tag(114.55, 36.33, '平定河北　204－205 年', k.tHebei + 0.2, k.tWuhuan + 1.2, { dy: -70 });
+      tag(114.55, 36.33, '平定河北　204－205 年', k.tHebei + 0.2, k.tWuhuan + 0.45, { dy: -70 });
       tag(119.9, 41.3, '北征烏桓　207 年', k.tWuhuan + 0.6, LS('a3') + 0.6, { dy: 62 });
       tag(114.55, 36.33, '正月　作玄武池　練水軍', k.tPool - 0.2, LE('a4') + 0.3, { dx: 30, dy: 96, anchor: 'l' });
       tag(114.55, 36.33, '六月　罷三公　自為丞相', k.tPM - 1.4, LE('a4') + 0.3, { dx: 30, dy: 162, anchor: 'l' });

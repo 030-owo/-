@@ -40,7 +40,7 @@
     const ga = inv(k.tGoal, k.tGoal + 0.4, t);
     city('江陵', { color: '#9a7a2a', a: ga, t: t - k.tGoal });
     if (ga > 0) { const [x, y] = mapScreen(cam, 112.19, 30.36); ctx.strokeStyle = rgba(C.seal, 0.8 * ga * (0.5 + 0.5 * Math.sin(t * 6))); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 34 + 6 * Math.sin(t * 6), 0, TAU); ctx.stroke(); }
-    tagAt(ctx, cam, t, 112.19, 30.36, '江陵　軍資所在', k.tGoal + 0.2, k.tB + 0.3, { dx: 44, dy: 62, anchor: 'l' });
+    tagAt(ctx, cam, t, 112.19, 30.36, '江陵　軍資所在', k.tGoal + 0.2, k.tB + 0.3, { dx: 50, dy: -60, anchor: 'l' });
     tagAt(ctx, cam, t, 112.1, 32.1, '劉備　屯樊城', LS('b1') + 0.3, k.tFlee, { dx: -40, dy: -70, anchor: 'r', bg: '#1f3a2a' });
     tagAt(ctx, cam, t, 112.16, 31.96, '劉琮已降　無人告知', wordTime('b2', '沒有人') - 0.3, k.tFlee + 0.6, { dx: 44, dy: 84, anchor: 'l', bg: '#1d2c44' });
     const pc = routePoint(cam, 'caoSouth', ROUTE.caoSouth, pCao);
@@ -71,7 +71,7 @@
   }
 
   function shotC(ctx, t, k) {
-    const tl = t - k.tC, camX = tl * 300, o = { pal: 'night', horizon: 790, camX: camX * 0.45, seed: 6, sun: { x: 1560, y: 170, r: 44, color: '#e2ebff' } };
+    const tl = t - k.tC, camX = tl * 300, o = { pal: 'night', horizon: 790, camX: camX * 0.45, seed: 6, sun: { x: 1850, y: 104, r: 44, color: '#e2ebff' } };
     drawStage(ctx, t, o);
     const layer = (y, s, n, body, sd, a, drift) => { for (let i = 0; i < n; i++) { const x = ((i + 0.5 + hash2(i, 7, sd) * 0.5) / n) * (W + 500) - 250 - ((tl * drift) % 60) + Math.sin(t * 0.9 + i * 2) * 26; drawRider(ctx, x, y + (hash2(i, 8, sd) - 0.5) * 10, s * (0.9 + 0.2 * hash2(i, 9, sd)), { t, dir: -1, seed: sd * 10 + i, body, gait: 2.9, alpha: a, flag: i % 4 === 1 ? body : null }); } };
     layer(772, 92, 15, '#2a3d5a', 3, 0.85, 20);
@@ -176,13 +176,13 @@
     if (pG > 0 && pG < 1) { const q = routePoint(cam, 'guanyuFleet', ROUTE.guanyuFleet, pG); drawShip(ctx, q[0] + 40, q[1], { kind: 'mengchong', L: 70, dir: -1, t, seed: 3, body: '#16321f', rim: '#16321f', sail: 1, belly: 1, bob: 0.5 }); }
     tagAt(ctx, cam, t, 112.4, 31.5, '關羽　水軍沿漢水南下', tGuan + 0.2, LE('b11') + 0.6, { dx: 40, dy: -10, anchor: 'l', bg: '#1f3a2a' });
     const tQi = wordTime('b11', '劉琦') - 0.2;
-    tagAt(ctx, cam, t, 114.28, 30.55, '劉琦　江夏兵萬餘人', tQi, LS('b12') + 0.8, { dx: 30, dy: -78, anchor: 'c', bg: '#1f3a2a' });
+    tagAt(ctx, cam, t, 114.28, 30.55, '劉琦　江夏兵萬餘人', tQi, LS('b12') + 0.8, { dx: 30, dy: -136, anchor: 'c', bg: '#1f3a2a' });
     const q = routePoint(cam, 'liubeiEast', ROUTE.liubeiEast, p1);
     drawArmy(ctx, q[0], q[1] - 56, '劉', C.shu, { a: near });
     // 最後拉遠：一小塊綠對一大片藍
     if (wide > 0) {
       const lab = (lon, lat, text, col, size) => { const [x, y] = mapScreen(cam, lon, lat); drawText(ctx, { text, fam: 'brush', size, weight: 400, fill: col, stroke: 'rgba(240,231,208,0.85)', strokeW: 9, spacing: 0.12 }, x, y, wide); };
-      lab(113.4, 33.25, '曹操', '#1c3050', 150); lab(118.4, 29.4, '孫權', '#7c1d16', 96);
+      lab(113.4, 33.25, '曹操', '#1c3050', 150); lab(117.0, 30.4, '孫權', '#7c1d16', 96);
       const [x, y] = mapScreen(cam, 114.4, 30.7);
       drawTag(ctx, x + 150, y - 70, '劉備　退守夏口', { t: t - LS('b12') - 1.0, size: 40, fam: 'kai', bg: '#1f3a2a' });
     }

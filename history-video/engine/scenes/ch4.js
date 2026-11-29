@@ -19,7 +19,7 @@
 
   function shotB(ctx, t, k) {
     const tl = t - k.tB;
-    withCam(ctx, { x: 960 + tl * 8, y: 540, zoom: 1.05 }, () => {
+    withCam(ctx, { x: 960 + tl * 6.5, y: 540, zoom: 1.05 }, () => {
       drawStage(ctx, t, { pal: 'rain', horizon: 800, seed: 14, sun: false, camX: tl * 10 });
       drawCamp(ctx, -80, W + 140, 806, { seed: 3, scale: 1.7, body: '#0a0d0f', flag: '#161c20', wind: 0.04, t });
       for (const x of [420, 1050, 1560]) drawSmoke(ctx, x, 790, t, { w: 14, rate: 4, life: 5, wind: 14, rise: 300, seed: x, t0: -99, size: 60, lit: 0, power: 0.5 });
@@ -123,7 +123,7 @@
     drawCallout(ctx, sx - L * 0.12, sy - L * 0.2, sx - L * 0.3, 470, '薪草', '裝滿乾柴枯草', t - t1 - 0.3);
     drawCallout(ctx, sx + L * 0.02, sy - L * 0.22, sx + L * 0.12, 330, '膏油', '灌入油脂助燃', t - t2 - 0.3);
     drawCallout(ctx, sx + L * 0.18, sy - L * 0.17, sx + L * 0.36, 520, '帷幕', '外面用布幔遮蓋', t - t3 - 0.3);
-    drawCallout(ctx, sx + L * 0.1, sy - L * 0.71, sx + L * 0.26, 170, '牙旗', '約定的降旗', t - t4 - 0.3);
+    drawCallout(ctx, sx + L * 0.1, sy - L * 0.71, sx + L * 0.26, 170, '牙旗', '將領的大旗', t - t4 - 0.3);
     drawCallout(ctx, sx - L * 0.82, sy - 60, sx - L * 0.92, 640, '走舸', '繫在船後　放火後換乘', t - t5 - 0.3);
     drawText(ctx, { text: '《三國志・周瑜傳》', fam: 'song', size: 32, weight: 700, fill: '#5a4a34' }, 160, 388, clamp((t - k.tG - 1) / 0.4), 1, 'l');
     drawSubBand(ctx, 0.36);

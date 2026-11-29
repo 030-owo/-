@@ -7,7 +7,7 @@
   let K = null, FA5 = null, FB5 = null, FLT = null;
   const keys = (sc) => {
     if (K) return K;
-    K = { c0: sc.start + sc.card, tB: LS('e2') - 0.2, tC: LS('e3') - 0.2, tD: LS('e4') - 0.2, tE: LS('e5') - 0.25, ign: M('ignite'), cEnd: M('climax_end'),
+    K = { c0: sc.start + sc.card, tB: LS('e2') + 0.7, tC: LS('e3') - 0.2, tD: LS('e4') - 0.2, tE: LS('e5') - 0.25, ign: M('ignite'), cEnd: M('climax_end'),
       tH: LS('e7') - 0.2, tI: LS('e8') - 0.2, tJ: LS('e10') - 0.3 };
     FA5 = makeFleet(101, [{ y: 4, L: 105, n: 28, jy: 6, par: 0.35 }, { y: 22, L: 150, n: 19, jy: 10, par: 0.45 }, { y: 70, L: 300, n: 9, jy: 22, par: 0.65 }], -400, W + 1100);
     FB5 = makeFleet(202, [{ y: 5, L: 78, n: 24, jy: 4 }, { y: 24, L: 118, n: 16, jy: 8 }, { y: 60, L: 185, n: 11, jy: 14 }, { y: 128, L: 300, n: 7, jy: 22 }, { y: 255, L: 470, n: 5, jy: 26, jit: 0.4 }], -350, W + 350);
@@ -52,6 +52,16 @@
     if (o.tFire !== undefined) { const fk = clamp((t - o.tFire) / 1.5); drawWaterGlint(ctx, hor, t, { x: W / 2, w: 1200 * fk, color: '#ff9a3c', a: 0.8 * fk, n: 260 }); drawEmbers(ctx, W / 2, hor + 40, t, { w: W, rate: 110, life: 2.2, wind: 420, rise: 380, t0: o.tFire + 0.2, power: fk, spread: 260 }); }
   }
 
+  /* 風向標示（畫在螢幕上，不隨示意圖的鏡頭移動）：東南風＝由右下（東南）吹向左上（西北） */
+  function windHud(ctx, x, y, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(-Math.PI * 0.25);
+    ctx.beginPath(); ctx.moveTo(0, -80); ctx.lineTo(34, -26); ctx.lineTo(13, -26); ctx.lineTo(13, 70); ctx.lineTo(-13, 70); ctx.lineTo(-13, -26); ctx.lineTo(-34, -26); ctx.closePath();
+    ctx.strokeStyle = 'rgba(244,236,214,0.95)'; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = rgba(C.seal, 0.96); ctx.fill();
+    ctx.restore();
+    drawText(ctx, { text: '東南風', fam: 'brush', size: 78, weight: 400, fill: '#7c1d16', stroke: 'rgba(244,236,214,0.95)', strokeW: 10, spacing: 0.1 }, x + 8, y + 132, a);
+  }
+
   function shotA(ctx, t, sc, k) { // 風起：接續上一章的靜夜，旗幟猛然揚起
     const tw = wordTime('e1', '颳起') - 0.4, wk = ease.out3(inv(tw, tw + 1.2, t)), hor = 650, tl = t - k.c0;
     withCam(ctx, { x: 960, y: 540, zoom: 1.05 + tl * 0.006 }, () => {
@@ -63,7 +73,7 @@
     });
     drawWind(ctx, t, { dir: -1, power: wk, y0: 100, y1: 880, n: 34, color: '#dfe8f5', seed: 1 });
     drawTextStagger(ctx, { text: '東南風', fam: 'brush', size: 230, weight: 400, fill: 'pale', fat: 4, stroke: '#0a1220', strokeW: 18, spacing: 0.2, shadow: 0.9, glow: 'rgba(160,200,255,0.4)', glowR: 44, rough: 1, pop: 2 }, W / 2 + 200, 330, t - wordTime('e1', '東南風') + 0.25, 0.12, 0.35);
-    drawTag(ctx, W / 2 + 200, 500, '「時東南風急」　《江表傳》', { t: t - wordTime('e1', '東南風') - 0.7, size: 40, fam: 'kai', bg: '#1d2c44' });
+    drawTag(ctx, W / 2 + 200, 500, '「時東南風急」　《江表傳》', { t: t - wordTime('e1', '東南風') - 0.35, size: 40, fam: 'kai', bg: '#1d2c44' });
   }
 
   function shotC(ctx, t, k) { // 北岸：曹軍將士走出營寨張望
@@ -86,7 +96,8 @@
 
   function shotD(ctx, t, k) { // 示意圖：火船隊逼近，距曹營二里餘
     const p = lerp(0.18, 0.74, ease.io2(inv(k.tD - 0.3, k.tE + 0.3, t)));
-    withCam(ctx, { x: 930, y: 500, zoom: 1.12 }, () => drawField(ctx, t, { labels: 1, chain: 1, wind: 1, fire: { p } }));
+    withCam(ctx, { x: 930, y: 500, zoom: 1.12 }, () => drawField(ctx, t, { labels: 1, chain: 1, wind: 1, hud: 0, river: 0, south: 0, fire: { p } }));
+    windHud(ctx, 1700, 545);
     const tw = wordTime('e4', '二里多') - 0.3;
     drawStat(ctx, { x: 150, y: 760, text: '二里餘', label: '距離曹軍水寨（約一公里）', t: t - tw, size: 150, fill: 'fire', stroke: 'rgba(20,6,2,0.85)', strokeW: 14, anchor: 'l', labelSize: 40, labelFill: '#fff6e0' });
     drawSubBand(ctx, 0.42);
@@ -123,7 +134,7 @@
       hit = Math.max(punch(t - t0, 9), 0.35 * punch(t - B(12), 9));
     } else if (i < 20) { // F4 示意圖：火沿著連環船蔓延
       const t0 = B(16);
-      withCam(ctx, { x: lerp(860, 940, inv(t0, B(20), t)), y: 470, zoom: lerp(1.5, 1.22, ease.out3(inv(t0, B(20), t))) }, () => drawField(ctx, t, { labels: 0, chain: 1, wind: 1, fire: { p: 1, t0: t0 - 0.2, spread: 520 } }));
+      withCam(ctx, { x: lerp(860, 940, inv(t0, B(20), t)), y: 470, zoom: lerp(1.5, 1.22, ease.out3(inv(t0, B(20), t))) }, () => drawField(ctx, t, { labels: 0, chain: 1, wind: 1, hud: 0, fire: { p: 1, t0: t0 - 0.2, spread: 520 } }));
       ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,150,90,0.4)'; ctx.fillRect(0, 0, W, H); ctx.restore();
       hit = punch(t - t0, 9);
     } else { // F5 主帥望著自己的艦隊燒成火海（呼應開場）
@@ -140,24 +151,25 @@
 
   function shotG(ctx, t, k) { // 「火烈風猛，往船如箭」
     const t0 = k.cEnd;
-    withCam(ctx, { x: 960, y: 600, zoom: 1.12 }, () => burn(ctx, t, { hor: 640, camX: 700 + (t - t0) * 40, ign: () => t0 - 20, red: 1, tSmoke: t0 - 24 }));
+    withCam(ctx, { x: 960, y: 597, zoom: 1.12 }, () => burn(ctx, t, { hor: 640, camX: 700 + (t - t0) * 40, ign: () => t0 - 20, red: 1, tSmoke: t0 - 24 }));
     const q = (text, tw, x, y) => { const d = t - tw; if (d < 0) return; drawTextStagger(ctx, { text, fam: 'brush', size: 190, weight: 400, fill: 'fire', fat: 8, stroke: '#200502', strokeW: 22, spacing: 0.1, shadow: 0.9, glow: 'rgba(255,90,20,0.5)', glowR: 44, rough: 1, pop: 2.2 }, x, y, d, 0.07, 0.28); };
     q('火烈風猛', wordTime('e6', '火烈') - 0.15, W / 2 - 250, 250); q('往船如箭', wordTime('e6', '火船') - 0.1, W / 2 + 250, 440);
-    drawText(ctx, { text: '《江表傳》', fam: 'song', size: 36, weight: 700, fill: '#f3ddb4', shadow: 0.9, spacing: 0.1 }, W / 2 + 250, 560, clamp((t - LE('e6') + 1.2) / 0.4));
+    drawText(ctx, { text: '《江表傳》', fam: 'song', size: 36, weight: 700, fill: '#f3ddb4', shadow: 0.9, spacing: 0.1 }, W / 2 + 330, 262, clamp((t - LE('e6') + 1.2) / 0.4));
   }
 
   function shotH(ctx, t, k) { // 示意圖：連環船逃不掉，火延燒到岸上營寨
     const t0 = k.tH, tShore = wordTime('e7', '蔓延') - 0.6;
-    withCam(ctx, { x: 930, y: lerp(520, 440, ease.io2(inv(tShore - 0.5, tShore + 1.5, t))), zoom: 1.14 }, () => drawField(ctx, t, { labels: 1, chain: 1, wind: 1, hiNorth: fade(t, t0 + 0.3, wordTime('e7', '大火') - 0.2, 0.4, 0.4), fire: { p: 1, t0: t0 - 9, spread: 520, shore: tShore } }));
+    withCam(ctx, { x: 930, y: lerp(520, 492, ease.io2(inv(tShore - 0.5, tShore + 1.5, t))), zoom: 1.14 }, () => drawField(ctx, t, { labels: 1, chain: 1, wind: 1, hud: 0, river: 0, south: 0, hiNorth: fade(t, t0 + 0.3, wordTime('e7', '大火') - 0.2, 0.4, 0.4), fire: { p: 1, t0: t0 - 9, spread: 520, shore: tShore } }));
+    windHud(ctx, 1700, 575);
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,160,100,0.3)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-    drawTag(ctx, 1500, 420, '首尾相接　無法散開', { t: t - (wordTime('e7', '想逃') - 0.3), a: fade(t, 0, tShore, 0, 0.4), size: 44, fam: 'kai', bg: '#4a1410' });
-    drawTag(ctx, 1500, 420, '延及岸上營落', { t: t - tShore - 0.4, size: 44, fam: 'kai', bg: '#4a1410' });
+    drawTag(ctx, 1000, 688, '首尾相接　無法散開', { t: t - (wordTime('e7', '想逃') - 0.3), a: fade(t, 0, tShore, 0, 0.4), size: 44, fam: 'kai', bg: '#4a1410' });
+    drawTag(ctx, 1000, 688, '延燒岸上營落', { t: t - tShore - 0.4, size: 44, fam: 'kai', bg: '#4a1410' });
     drawSubBand(ctx, 0.42);
   }
 
   function shotI(ctx, t, k) { // 史書的一句話
     const t0 = k.tI;
-    withCam(ctx, { x: 960, y: 600, zoom: 1.0 + (t - t0) * 0.004 }, () => burn(ctx, t, { hor: 640, camX: 300 + (t - t0) * 14, ign: () => t0 - 30, red: 1, tSmoke: t0 - 34 }));
+    withCam(ctx, { x: 960, y: 540, zoom: 1.0 + (t - t0) * 0.004 }, () => burn(ctx, t, { hor: 580, camX: 300 + (t - t0) * 14, ign: () => t0 - 30, red: 1, tSmoke: t0 - 34 }));
     drawDim(ctx, 0.5 * fade(t, LS('e9') - 0.6, k.tJ + 0.3, 0.6, 0.2));
     drawQuote(ctx, { cols: ['煙炎張天', '人馬燒溺死者', '甚眾'], source: '《三國志・周瑜傳》', t, t0: LS('e9') - 0.3, t1: k.tJ + 0.2, times: charTimes('e9', '煙炎張天人馬燒溺死者甚眾'), cx: W / 2 + 40, cy: H * 0.42, size: 108, hi: ['煙炎張天'], fill: 'pale' });
   }

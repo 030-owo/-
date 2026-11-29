@@ -5,7 +5,7 @@
   let K = null;
   const keys = (sc) => {
     if (K) return K;
-    K = { c0: sc.start + sc.card, tB: LS('g3') - 0.2, tC: LS('g4') - 0.2, tD: LS('g5') - 0.2, tE: LS('g6') - 0.2, tF: LS('g8') - 0.2 };
+    K = { c0: sc.start + sc.card, tB: LS('g3') - 0.2, tC: LS('g4') - 0.2, tD: LS('g5') + 0.15, tE: LS('g6') - 0.2, tF: LS('g8') - 0.2 };
     return K;
   };
   const paper = (ctx, t, tint) => {
@@ -98,7 +98,7 @@
     drawTextStagger(ctx, { text: '？', fam: 'brush', size: 260, weight: 400, fill: '#8a1c14' }, 560, 300, t - tq - 0.6, 0, 0.3, fade(t, 0, ta, 0, 0.3));
     const times = charTimes('g4', '東南風急');
     [...'東南風急'].forEach((ch, i) => { const d = t - times[i] + 0.12; if (d < 0) return; const e = ease.out4(clamp(d / 0.22)); const s = textSprite({ text: ch, fam: 'brush', size: 300, weight: 400, fill: '#17120e', fat: 6, rough: 2 }); ctx.save(); ctx.globalAlpha = clamp(d / 0.1); ctx.translate(820 + i * 290, 500); ctx.scale(lerp(1.9, 1, e), lerp(1.9, 1, e)); ctx.drawImage(s.c, -s.ax, -s.ay); ctx.restore(); });
-    drawTag(ctx, 1250, 740, '史書對這陣風的全部記載　——《江表傳》', { t: t - ta - 1.6, size: 42, fam: 'kai', bg: '#2a221b' });
+    drawTag(ctx, 1250, 740, '史書對風向的記載　僅此一句　——《江表傳》', { t: t - (wordTime('g4', '史書') + 0.45), size: 42, fam: 'kai', bg: '#2a221b' });
     drawSubBand(ctx, 0.34);
   }
 
