@@ -127,9 +127,10 @@ function drawField(ctx, t, o = {}) {
   // 標籤
   if (lab > 0) {
     ctx.save(); ctx.globalAlpha = lab;
-    const big = (text, x, y, col, size = 110) => drawText(ctx, { text, fam: 'brush', size, weight: 400, fill: col, stroke: 'rgba(244,236,214,0.92)', strokeW: 10, spacing: 0.14 }, x, y, 1);
+    const names = o.names ?? 1;   // 大地名與河名的透明度：鏡頭推近、會被畫面邊緣切到時調成 0
+    const big = (text, x, y, col, size = 110) => drawText(ctx, { text, fam: 'brush', size, weight: 400, fill: col, stroke: 'rgba(244,236,214,0.92)', strokeW: 10, spacing: 0.14 }, x, y, names);
     big('烏林', 250, 250, '#1c3050'); big('赤壁', 1590, 900, '#7c1d16');
-    if (o.river !== 0) drawText(ctx, { text: '長　江', fam: 'kai', size: 70, weight: 700, fill: 'rgba(236,246,248,0.75)', spacing: 0.5 }, 200, FIELD.yc(200) + 4, 1);
+    if (o.river !== 0) drawText(ctx, { text: '長　江', fam: 'kai', size: 70, weight: 700, fill: 'rgba(236,246,248,0.75)', spacing: 0.5 }, 200, FIELD.yc(200) + 4, names);
     drawTag(ctx, 960, 104, '北岸　曹軍水陸大營', { size: 38, fam: 'kai', bg: '#1d2c44' });
     if (o.south !== 0) drawTag(ctx, 1010, 888, '南岸　孫劉聯軍', { size: 38, fam: 'kai', bg: '#4a1410' });
     ctx.restore();

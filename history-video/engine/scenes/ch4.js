@@ -76,7 +76,7 @@
   function shotF(ctx, t, k) {
     const tFire = wordTime('d7', '用火燒') - 0.35, tLet = wordTime('d8', '一封信') - 0.3, z = ease.io3(inv(LS('d8') - 0.7, LS('d8') + 0.7, t));
     const hi = fade(t, LS('d7') + 0.3, LS('d8') + 0.2, 0.5, 0.5);
-    withCam(ctx, { x: lerp(900, 960, z), y: lerp(440, 540, z), zoom: lerp(1.3, 1.0, z) }, () => drawField(ctx, t, { labels: 1, chain: 1, hiNorth: hi, letter: clamp(inv(tLet, tLet + 2.4, t) * 1.05, 0, 1.2), noFireFleet: true }));
+    withCam(ctx, { x: lerp(900, 960, z), y: lerp(440, 540, z), zoom: lerp(1.3, 1.0, z) }, () => drawField(ctx, t, { labels: 1, chain: 1, names: z, hiNorth: hi, letter: clamp(inv(tLet, tLet + 2.4, t) * 1.05, 0, 1.2), noFireFleet: true }));
     const fa = fade(t, tFire, LS('d8') + 0.1, 0.01, 0.4);
     if (fa > 0) { ctx.save(); ctx.globalAlpha = fa; drawTextStagger(ctx, { text: '火攻', fam: 'brush', size: 260, weight: 400, fill: 'fire', fat: 10, stroke: '#240602', strokeW: 26, glow: 'rgba(255,90,20,0.5)', glowR: 50, shadow: 0.9, rough: 2, pop: 2.4, spacing: 0.15 }, W / 2 + 320, 640, t - tFire, 0.12, 0.3); ctx.restore(); drawFlash(ctx, 0.4 * punch(t - tFire, 10), '#ffd9a0'); }
     drawTag(ctx, 1090, FIELD.yc(1090) + 6, '黃蓋致書曹操　詐稱願降', { t: t - tLet - 0.5, size: 42, fam: 'kai', bg: '#4a1410' });
