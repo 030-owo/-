@@ -20,6 +20,6 @@ echo "── 長時間靜止（超過 3 秒）──"
 ffmpeg -hide_banner -nostats -i "$F" -vf "freezedetect=n=0.002:d=3" -an -f null - 2>&1 | grep -E "freeze_(start|duration)" | sed 's/.*lavfi.freezedetect.//' || true
 echo "── 聲音：靜音（超過 1.5 秒）與響度 ──"
 ffmpeg -hide_banner -nostats -i "$F" -af "silencedetect=n=-50dB:d=1.5" -vn -f null - 2>&1 | grep -E "silence_(start|end)" | sed 's/.*silence_/silence_/' || true
-ffmpeg -hide_banner -nostats -i "$F" -af ebur128=peak=true -vn -f null - 2>&1 | grep -A12 "Summary:" | grep -E "I:|LRA:|Peak:" | tr -s ' '
+ffmpeg -hide_banner -nostats -i "$F" -af ebur128=peak=true -vn -f null - 2>&1 | grep -A16 "Summary:" | grep -E "I:|LRA:|Peak:" | tr -s ' '
 echo "── 總覽圖 ──"
 ffmpeg -y -loglevel error -i "$F" -vf "fps=1/20,scale=384:216,tile=6x6" -frames:v 1 -q:v 3 "$OUT/overview.jpg" && echo "$OUT/overview.jpg"
