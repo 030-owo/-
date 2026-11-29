@@ -1,7 +1,8 @@
 #!/bin/bash
 # 把各場景的分段影片依序串接、配上混音，輸出成品：assemble.sh <episode> <成品檔名（不含副檔名）> [crf]
+# 編碼速度可用環境變數 PRESET 指定（預設 slow；趕時間用 medium，畫質相同、檔案略大）。
 set -e
-EP=$1; NAME=$2; CRF=${3:-18}
+EP=$1; NAME=$2; CRF=${3:-18}; PRESET=${PRESET:-slow}
 cd "$(dirname "$0")/.."
 mkdir -p output
 # 串接清單：每個場景一個檔；若有 tools/retail.py 補渲染的 <id>_head.mp4 + <id>_tail.mp4 就用那兩個。
@@ -29,7 +30,7 @@ for s in tl["scenes"]:
 print(f"串接 {len(tl['scenes'])} 個場景，共 {total} 幀（{total / fps:.2f} 秒）", file=sys.stderr)
 PY
 ffmpeg -y -loglevel error -stats -f concat -safe 0 -i build/$EP/concat.txt -i build/$EP/mix.wav -map 0:v -map 1:a -r 30 \
-  -c:v libx264 -preset slow -crf "$CRF" -maxrate 14M -bufsize 28M -pix_fmt yuv420p -profile:v high -level 4.2 -g 60 -bf 2 \
+  -c:v libx264 -preset "$PRESET" -crf "$CRF" -maxrate 14M -bufsize 28M -pix_fmt yuv420p -profile:v high -level 4.2 -g 60 -bf 2 \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart -shortest "output/$NAME.mp4"
 ls -la "output/$NAME.mp4"
