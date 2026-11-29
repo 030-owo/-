@@ -1,0 +1,13 @@
+{
+  "name": "history-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "用程式製作歷史解說動畫的工具（字型由 @fontsource 提供）",
+  "dependencies": {
+    "@fontsource/lxgw-wenkai-tc": "^5.3.1",
+    "@fontsource/noto-sans-tc": "^5.3.1",
+    "@fontsource/noto-serif-tc": "^5.3.1",
+    "@fontsource/yuji-boku": "^5.3.1",
+    "@fontsource/yuji-syuku": "^5.3.1"
+  }
+}
