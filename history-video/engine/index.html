@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>歷史動畫引擎</title>
+<link rel="stylesheet" href="../node_modules/@fontsource/yuji-boku/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/yuji-syuku/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lxgw-wenkai-tc/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lxgw-wenkai-tc/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-serif-tc/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-serif-tc/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-serif-tc/900.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-tc/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-tc/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/noto-sans-tc/900.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<!-- 讓文字邊緣帶一點墨漬的粗糙感 -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough1" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rough2" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="core.js"></script>
+<script src="tex.js"></script>
+<script src="fx.js"></script>
+<script src="ships.js"></script>
+<script src="figures.js"></script>
+<script src="text.js"></script>
+<script src="map.js"></script>
+<script src="scenes/common.js"></script>
+<script src="scenes/stage.js"></script>
+<script src="scenes/data.js"></script>
+<script src="scenes/hook.js"></script>
+<script src="scenes/montage.js"></script>
+<script src="scenes/ch1.js"></script>
+<script src="scenes/ch2.js"></script>
+<script src="scenes/ch3.js"></script>
+<script src="scenes/field.js"></script>
+<script src="scenes/ch4.js"></script>
+<script src="scenes/ch5.js"></script>
+<script src="scenes/ch6.js"></script>
+<script src="scenes/ch7.js"></script>
+<script src="scenes/end.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
