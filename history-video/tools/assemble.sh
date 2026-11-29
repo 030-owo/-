@@ -1,8 +1,9 @@
 #!/bin/bash
 # 把各場景的分段影片依序串接、配上混音，輸出成品：assemble.sh <episode> <成品檔名（不含副檔名）> [crf]
+# CRF 預設 21（赤壁之戰全片約 280 MiB）；數字越小畫質越高、檔案越大（18 約 610 MiB）。
 # 編碼速度可用環境變數 PRESET 指定（預設 slow；趕時間用 medium，畫質相同、檔案略大）。
 set -e
-EP=$1; NAME=$2; CRF=${3:-18}; PRESET=${PRESET:-slow}
+EP=$1; NAME=$2; CRF=${3:-21}; PRESET=${PRESET:-slow}
 cd "$(dirname "$0")/.."
 mkdir -p output
 # 串接清單：每個場景一個檔；若有 tools/retail.py 補渲染的 <id>_head.mp4 + <id>_tail.mp4 就用那兩個。
